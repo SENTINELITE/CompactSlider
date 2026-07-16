@@ -29,11 +29,13 @@ public struct ProminentCompactSliderStyle: CompactSliderStyle {
                     )
             )
             .background(
-                LinearGradient(
-                    colors: [lowerColor, upperColor],
-                    startPoint: .leading,
-                    endPoint: .trailing
-                )
+                Group {
+                    LinearGradient(
+                        colors: [lowerColor, upperColor],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                }
                 .opacity(useGradientBackground && (configuration.isDragging || configuration.isHovering) ? 0.2 : 0)
             )
             .accentColor(
